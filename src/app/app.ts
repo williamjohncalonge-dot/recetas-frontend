@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { LoginComponent } from './pages/login/login.component';
+import { RecipesComponent } from './pages/recipes/recipes.component';
+import { AppComponent } from './app.component';
 
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
-})
-export class App {
-  protected readonly title = signal('recetas-frontend');
-}
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter([
+      { path: '', component: LoginComponent },
+      { path: 'recipes', component: RecipesComponent }
+    ])
+  ]
+});
